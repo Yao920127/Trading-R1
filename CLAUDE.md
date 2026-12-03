@@ -13,6 +13,7 @@ uv sync --locked                 # install Python deps
 make dev                         # backend with auto-reload (uv run trading-r1 serve --reload)
 make lint                        # ruff check + ruff format --check + Biome format check on tui/
 make smoke                       # CLI --help for every subcommand, boots `serve` and polls /livez, then `bun install --frozen-lockfile && bunx tsc --noEmit` in tui/
+make clean                       # scripts/clean.sh: remove __pycache__, .pytest_cache, .ruff_cache, coverage and build output (-n previews, --deps also removes .venv and tui/node_modules)
 uv run ruff format .             # fix Python formatting (line length 100)
 cd tui && bun run dev            # run the TUI directly (expects a backend)
 cd tui && bunx tsc --noEmit      # TUI typecheck

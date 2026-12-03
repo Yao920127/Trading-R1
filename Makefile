@@ -1,12 +1,15 @@
 # Trading-R1: development entrypoints. `make help` lists targets.
 .DEFAULT_GOAL := help
-.PHONY: help dev lint smoke
+.PHONY: help dev lint smoke clean
 
 help:  ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | sort
 
 dev:  ## run the service with auto-reload
 	uv run trading-r1 serve --reload
+
+clean:  ## remove dev caches and build output (scripts/clean.sh -n previews)
+	sh scripts/clean.sh
 
 lint:  ## ruff and Biome
 	uv run ruff check .
